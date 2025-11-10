@@ -1,11 +1,15 @@
 package domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class EnemyTest {
 
@@ -22,10 +26,32 @@ public class EnemyTest {
     @DisplayName("적은 체력이 0 이하라면 사망한다.")
     @Test
     void 체력이_0_이라면_사망한다() {
-        int HealthPoints = 0;
+        int healthPoint = 0;
 
-        Enemy enemy = new Enemy(HealthPoints);
+        Enemy enemy = new Enemy(healthPoint);
 
         assertTrue(enemy.isDead());
+    }
+
+    @DisplayName("피해 적용 전 실드로 피해를 감소시킨다.")
+    @ParameterizedTest
+    @CsvSource(value = {
+            "4,false",
+            "3,false",
+            "2,true",
+            "1,true",
+            "0,true"
+    }, delimiter = ',')
+    void 피해_적용_전_실드로_피해를_흡수한다(int amountOfShield, boolean expected) {
+        int healthPoint = 1;
+        int amountOfDamage = 3;
+
+        Enemy enemy = new Enemy(healthPoint);
+        Damage damage = new Damage(amountOfDamage);
+
+        enemy.addShield(amountOfShield);
+        enemy.takeDamage(damage);
+
+        assertEquals(expected, enemy.isDead());
     }
 }

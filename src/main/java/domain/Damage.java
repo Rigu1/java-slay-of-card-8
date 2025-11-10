@@ -15,6 +15,10 @@ public class Damage {
     }
 
     public int applyTo(int healthPoints) {
-        return Math.max(0, healthPoints - amount);
+        return healthPoints - amount;
+    }
+
+    public int getAmount() {
+        return amount;
     }
 }

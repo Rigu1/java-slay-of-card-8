@@ -17,17 +17,6 @@ public class DamageTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("감소된 체력은 0보다 내려갈 수 없다.")
-    @Test
-    void 감소된_체력은_0보다_내려갈_수_없다() {
-        int healthPoint = 10;
-        int amount = 50;
-
-        Damage damage = new Damage(amount);
-
-        assertThat(damage.applyTo(healthPoint)).isZero();
-    }
-
     @DisplayName("피해만큼 체력을 감소시킨다.")
     @Test
     void 피해만큼_체력을_감소시킨다() {

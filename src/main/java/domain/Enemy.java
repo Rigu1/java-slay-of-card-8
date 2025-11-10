@@ -12,4 +12,15 @@ public class Enemy {
     public boolean isDead() {
         return currentHealthPoints <= 0;
     }
+
+    public void takeDamage(int damage) {
+        validateDamageFormat(damage);
+        currentHealthPoints -= damage;
+    }
+
+    private void validateDamageFormat(int damage) {
+        if (damage < 0){
+            throw new IllegalArgumentException();
+        }
+    }
 }

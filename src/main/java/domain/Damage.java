@@ -18,7 +18,11 @@ public class Damage {
         return healthPoints - amount;
     }
 
-    public int getAmount() {
-        return amount;
+    public int absorbedPart(int amountOfShield) {
+        return Math.min(amountOfShield, amount);
+    }
+
+    public Damage afterAbsorbed(int absorbed) {
+        return new Damage(amount - absorbed);
     }
 }

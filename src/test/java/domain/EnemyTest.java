@@ -1,7 +1,5 @@
 package domain;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -16,9 +14,9 @@ public class EnemyTest {
     @DisplayName("HP 정보를 받아 살아있는 적을 생성한다.")
     @Test
     void HP_정보를_받아_적_객체를_생성한다() {
-        int HealthPoints = 100;
+        int healthPoint = 100;
 
-        Enemy enemy = new Enemy(HealthPoints);
+        Enemy enemy = Enemy.from(healthPoint);
 
         assertFalse(enemy.isDead());
     }
@@ -28,7 +26,7 @@ public class EnemyTest {
     void 체력이_0_이라면_사망한다() {
         int healthPoint = 0;
 
-        Enemy enemy = new Enemy(healthPoint);
+        Enemy enemy = Enemy.from(healthPoint);
 
         assertTrue(enemy.isDead());
     }
@@ -46,7 +44,7 @@ public class EnemyTest {
         int healthPoint = 1;
         int amountOfDamage = 3;
 
-        Enemy enemy = new Enemy(healthPoint);
+        Enemy enemy = Enemy.from(healthPoint);
         Damage damage = new Damage(amountOfDamage);
 
         enemy.addShield(amountOfShield);

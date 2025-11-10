@@ -3,11 +3,16 @@ package domain;
 public class Enemy {
     private int maxHealthPoints;
     private int currentHealthPoints;
-    private int shield = 0;
+    private final Shield shield;
 
-    public Enemy(int maxHealthPoints) {
+    public Enemy(int maxHealthPoints, Shield shield) {
         this.maxHealthPoints = maxHealthPoints;
         this.currentHealthPoints = maxHealthPoints;
+        this.shield = shield;
+    }
+
+    public static Enemy from(int maxHealthPoints) {
+        return new Enemy(maxHealthPoints, new Shield(0));
     }
 
     public boolean isDead() {
@@ -15,20 +20,11 @@ public class Enemy {
     }
 
     public void addShield(int amount) {
-        shield += amount;
+        shield.add(amount);
     }
 
     public void takeDamage(Damage damage) {
-        if (shield < 0) {
-            throw new IllegalArgumentException();
-        }
-        int remainingDamage = damage.getAmount() - shield;
-
-        if (remainingDamage > 0) {
-            shield = 0;
-            currentHealthPoints -= remainingDamage;
-        } else if (currentHealthPoints <= 0) {
-            shield -= damage.getAmount();
-        }
+        Damage remainingDamage = shield.absorb(damage);
+        currentHealthPoints = remainingDamage.applyTo(currentHealthPoints);
     }
 }

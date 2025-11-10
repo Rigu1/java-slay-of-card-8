@@ -21,12 +21,16 @@ public class EnemyTest {
         assertFalse(enemy.isDead());
     }
 
-    @DisplayName("적은 체력이 0 이하라면 사망한다.")
+    @DisplayName("적은 피해를 받아 체력이 0 이하가 되면 사망한다.")
     @Test
-    void 체력이_0_이라면_사망한다() {
-        int healthPoint = 0;
+    void 적은_피해를_받아_체력이_0_이하가_되면_사망한다() {
+        int healthPoint = 5;
+        int amountOfDamage = 5;
 
         Enemy enemy = Enemy.from(healthPoint);
+        Damage damage = new Damage(amountOfDamage);
+
+        enemy.receiveDamage(damage);
 
         assertTrue(enemy.isDead());
     }
@@ -48,7 +52,7 @@ public class EnemyTest {
         Damage damage = new Damage(amountOfDamage);
 
         enemy.addShield(amountOfShield);
-        enemy.takeDamage(damage);
+        enemy.receiveDamage(damage);
 
         assertEquals(expected, enemy.isDead());
     }

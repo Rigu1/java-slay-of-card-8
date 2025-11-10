@@ -1,30 +1,27 @@
 package domain;
 
 public class Enemy {
-    private int maxHealthPoints;
-    private int currentHealthPoints;
+    private final HealthPoints healthPoints;
     private final Shield shield;
 
-    public Enemy(int maxHealthPoints, Shield shield) {
-        this.maxHealthPoints = maxHealthPoints;
-        this.currentHealthPoints = maxHealthPoints;
+    public Enemy(HealthPoints healthPoints, Shield shield) {
+        this.healthPoints = healthPoints;
         this.shield = shield;
     }
 
-    public static Enemy from(int maxHealthPoints) {
-        return new Enemy(maxHealthPoints, new Shield(0));
+    public static Enemy from(int initialHealthPoints) {
+        return new Enemy(new HealthPoints(initialHealthPoints), new Shield(0));
     }
 
     public boolean isDead() {
-        return currentHealthPoints <= 0;
+        return healthPoints.isDead();
     }
 
     public void addShield(int amount) {
         shield.add(amount);
     }
 
-    public void takeDamage(Damage damage) {
-        Damage remainingDamage = shield.absorb(damage);
-        currentHealthPoints = remainingDamage.applyTo(currentHealthPoints);
+    public void receiveDamage(Damage damage) {
+        healthPoints.receive(shield.absorb(damage));
     }
 }

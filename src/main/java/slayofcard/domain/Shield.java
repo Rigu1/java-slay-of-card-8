@@ -1,4 +1,4 @@
-package domain;
+package slayofcard.domain;
 
 public class Shield {
     private int amount;

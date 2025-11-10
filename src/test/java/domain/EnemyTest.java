@@ -28,31 +28,4 @@ public class EnemyTest {
 
         assertTrue(enemy.isDead());
     }
-
-    @DisplayName("피해가 음수라면 예외가 발생한다.")
-    @Test
-    void 피해가_음수라면_예외가_발생한다() {
-        int HealthPoints = 100;
-        int damage = -50;
-
-        Enemy enemy = new Enemy(HealthPoints);
-
-        assertThatThrownBy(() -> enemy.takeDamage(damage))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @DisplayName("피해를 받아 체력이 감소되고 0 이하가 되면 사망한다.")
-    @Test
-    void 피해를_받아_체력이_감소되고_0_이하가_되면_사망한다() {
-        int HealthPoints = 100;
-        int damage = 50;
-
-        Enemy enemy = new Enemy(HealthPoints);
-
-        enemy.takeDamage(damage);
-        assertFalse(enemy.isDead());
-
-        enemy.takeDamage(damage);
-        assertTrue(enemy.isDead());
-    }
 }

@@ -24,6 +24,6 @@ public class DamageTest {
 
         Damage damage = new Damage(amount);
 
-        assertEquals(50, damage.applyTo(healthPoint));
+        assertEquals(50, damage.dealTo(healthPoint));
     }
 }

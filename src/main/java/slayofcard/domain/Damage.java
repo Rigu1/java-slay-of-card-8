@@ -1,7 +1,7 @@
 package slayofcard.domain;
 
 public class Damage {
-    private int amount;
+    private final int amount;
 
     public Damage(int amount) {
         validateNegative(amount);
@@ -9,20 +9,20 @@ public class Damage {
     }
 
     private void validateNegative(int amount) {
-        if (amount < 0){
+        if (amount < 0) {
             throw new IllegalArgumentException();
         }
     }
 
-    public int applyTo(int healthPoints) {
-        return healthPoints - amount;
+    public int absorbedPartBy(Shield shield) {
+        return shield.absorbable(amount);
     }
 
-    public int absorbedPart(int amountOfShield) {
-        return Math.min(amountOfShield, amount);
+    public Damage reduceBy(Shield shield) {
+        return new Damage(amount - shield.absorbable(amount));
     }
 
-    public Damage afterAbsorbed(int absorbed) {
-        return new Damage(amount - absorbed);
+    public int dealTo(int healthPoints) {
+        return Math.max(0, healthPoints - amount);
     }
 }

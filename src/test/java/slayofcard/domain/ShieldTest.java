@@ -5,39 +5,49 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class ShieldTest {
 
-    @DisplayName("실드가 음수라면 예외가 발생한다.")
-    @Test
-    void 실드가_음수라면_예외가_발생한다() {
-        int amountOfShield = -1;
-
+    @DisplayName("실드가 범위(0 ~ 5)를 넘어가면 예외가 발생한다.")
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 6})
+    void 실드가_범위를_넘어가면_예외가_발생한다(int amountOfShield) {
         assertThatThrownBy(() -> new Shield(amountOfShield))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("실드로 피해를 흡수한다.")
+    @DisplayName("피해량이 실드보다 작으면 피해량만큼 흡수한다.")
     @Test
-    void 실드로_피해를_흡수한다() {
-        Shield shield = new Shield(1);
-        Damage damage = new Damage(2);
+    void 피해량이_실드보다_작으면_피해량만큼_흡수한다() {
+        Shield shield = new Shield(5);
+        int amountOfDamage = 3;
 
-        Damage remainingDamage = shield.absorb(damage);
+        int absorbed = shield.absorbable(amountOfDamage);
 
-        assertEquals(99, remainingDamage.applyTo(100));
+        assertEquals(3,  absorbed);
     }
 
-    @DisplayName("흡수 후에는 실드가 소모된다")
+    @DisplayName("피해량이 실드와 같으면 전체를 흡수한다.")
     @Test
-    void 흡수_후에는_실드가_소모된다() {
-        Shield shield = new Shield(1);
-        Damage damage = new Damage(1);
+    void 피해량이_실드와_같으면_전체흡수() {
+        Shield shield = new Shield(5);
+        int amountOfDamage = 5;
 
-        Damage firstRemainingDamage = shield.absorb(damage);
-        assertEquals(100, firstRemainingDamage.applyTo(100));
+        int absorbed = shield.absorbable(amountOfDamage);
 
-        Damage secondRemainingDamage = shield.absorb(damage);
-        assertEquals(99, secondRemainingDamage.applyTo(100));
+        assertEquals(5,  absorbed);
+    }
+
+    @DisplayName("피해량이 실드보다 크면 실드 한도까지 흡수한다.")
+    @Test
+    void 피해량이_실드보다_크면_한도까지만_흡수한다() {
+        Shield shield = new Shield(2);
+        int amountOfDamage = 5;
+
+        int absorbed = shield.absorbable(amountOfDamage);
+
+        assertEquals(2,  absorbed);
     }
 }

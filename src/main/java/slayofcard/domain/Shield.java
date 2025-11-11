@@ -9,18 +9,20 @@ public class Shield {
     }
 
     private void validateFormat(int amount) {
-        if (amount < 0) {
+        if (amount < 0 || amount > 5) {
             throw new IllegalArgumentException();
         }
     }
 
-    public void add(int addAmount) {
-        amount += addAmount;
+    public Shield reinforced(int amountOfAddShield) {
+        return new Shield(Math.min(5, amount + amountOfAddShield));
     }
 
-    public Damage absorb(Damage damage) {
-        int usedShield = damage.absorbedPart(amount);
-        amount -= usedShield;
-        return damage.afterAbsorbed(usedShield);
+    public Shield reduce(int amountOfRemovedShield) {
+        return new Shield(Math.max(0, amount - amountOfRemovedShield));
+    }
+
+    public int absorbable(int amountOfDamage) {
+        return Math.min(amount, amountOfDamage);
     }
 }

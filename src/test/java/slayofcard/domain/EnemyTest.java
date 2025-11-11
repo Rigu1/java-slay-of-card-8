@@ -35,7 +35,7 @@ public class EnemyTest {
         assertTrue(enemy.isDead());
     }
 
-    @DisplayName("피해 적용 전 실드로 피해를 감소시킨다.")
+    @DisplayName("피해 적용 전 실드를 소모해 피해를 흡수한다.")
     @ParameterizedTest
     @CsvSource(value = {
             "4,false",
@@ -51,7 +51,7 @@ public class EnemyTest {
         Enemy enemy = Enemy.from(healthPoint);
         Damage damage = new Damage(amountOfDamage);
 
-        enemy.addShield(amountOfShield);
+        enemy.reinforced(amountOfShield);
         enemy.receiveDamage(damage);
 
         assertEquals(expected, enemy.isDead());

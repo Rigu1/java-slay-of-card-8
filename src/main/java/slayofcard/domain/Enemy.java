@@ -1,8 +1,8 @@
 package slayofcard.domain;
 
 public class Enemy {
-    private final HealthPoints healthPoints;
-    private final Shield shield;
+    private HealthPoints healthPoints;
+    private Shield shield;
 
     public Enemy(HealthPoints healthPoints, Shield shield) {
         this.healthPoints = healthPoints;
@@ -13,15 +13,16 @@ public class Enemy {
         return new Enemy(new HealthPoints(initialHealthPoints), new Shield(0));
     }
 
-    public boolean isDead() {
-        return healthPoints.isDead();
-    }
-
-    public void addShield(int amount) {
-        shield.add(amount);
+    public void reinforced(int amount) {
+        shield = shield.reinforced(amount);
     }
 
     public void receiveDamage(Damage damage) {
-        healthPoints.receive(shield.absorb(damage));
+        healthPoints = healthPoints.receive(damage.reduceBy(shield));
+        shield = shield.reduce(damage.absorbedPartBy(shield));
+    }
+
+    public boolean isDead() {
+        return healthPoints.isDead();
     }
 }

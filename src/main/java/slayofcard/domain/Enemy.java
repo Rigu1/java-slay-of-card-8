@@ -4,7 +4,7 @@ public class Enemy {
     private HealthPoints healthPoints;
     private Shield shield;
 
-    public Enemy(HealthPoints healthPoints, Shield shield) {
+    private Enemy(HealthPoints healthPoints, Shield shield) {
         this.healthPoints = healthPoints;
         this.shield = shield;
     }

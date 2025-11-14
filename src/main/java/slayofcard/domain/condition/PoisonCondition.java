@@ -9,4 +9,9 @@ public class PoisonCondition extends Condition {
     public int onStartOfTurn() {
         return stack;
     }
+
+    @Override
+    public ConditionType type() {
+        return ConditionType.POISON;
+    }
 }

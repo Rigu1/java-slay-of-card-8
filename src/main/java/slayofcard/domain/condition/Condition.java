@@ -14,6 +14,8 @@ public abstract class Condition {
         }
     }
 
+    abstract ConditionType type();
+
     int onHit(int baseDamage) {
         return 0;
     }

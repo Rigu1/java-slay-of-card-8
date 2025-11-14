@@ -9,4 +9,9 @@ public class VulnerableCondition extends Condition {
     public int onHit(int baseDamage) {
         return (int) (baseDamage * 1.5);
     }
+
+    @Override
+    public ConditionType type() {
+        return ConditionType.VULNERABLE;
+    }
 }

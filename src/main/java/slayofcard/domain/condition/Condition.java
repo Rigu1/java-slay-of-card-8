@@ -19,7 +19,7 @@ public abstract class Condition {
     }
 
     int onHit(int baseDamage) {
-        return 0;
+        return baseDamage;
     }
 
     int onStartOfTurn() {

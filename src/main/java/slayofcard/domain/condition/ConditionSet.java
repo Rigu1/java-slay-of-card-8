@@ -23,13 +23,22 @@ public class ConditionSet {
         return applyHitEffects(baseDamage);
     }
 
-    public int applyOnStartOfTurn() {
-        return applyStartOfTurnEffects();
-    }
-
     private int applyStartOfTurnEffects() {
         return conditions.values().stream()
-                .reduce(0, this::applyStartOfTurnEffect, (a, b) -> b);
+                .mapToInt(this::applyStartOfTurnEffect)
+                .sum();
+    }
+
+    private int applyStartOfTurnEffect(Condition condition) {
+        if (condition.isOnStartOfTurn()) {
+            consume(condition.type());
+        }
+
+        return condition.onStartOfTurn();
+    }
+
+    public int applyOnStartOfTurn() {
+        return applyStartOfTurnEffects();
     }
 
     private int applyHitEffects(int damage) {
@@ -37,24 +46,12 @@ public class ConditionSet {
                 .reduce(damage, this::applyHitEffect, (a, b) -> b);
     }
 
-    private int applyStartOfTurnEffect(int damage, Condition condition) {
-        if (!condition.isOnStartOfTurn()) {
-            return damage;
-        }
-
-        int result = condition.onStartOfTurn();
-        consume(condition.type());
-        return result;
-    }
-
     private int applyHitEffect(int damage, Condition condition) {
-        if (!condition.isOnHit()) {
-            return damage;
+        if (condition.isOnHit()) {
+            consume(condition.type());
         }
 
-        int result = condition.onHit(damage);
-        consume(condition.type());
-        return result;
+        return condition.onHit(damage);
     }
 
     public void consume(ConditionType type) {

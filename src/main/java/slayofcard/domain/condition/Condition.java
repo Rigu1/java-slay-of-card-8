@@ -16,6 +16,10 @@ public abstract class Condition {
 
     abstract ConditionType type();
 
+    public Condition marge(Condition added) {
+        return type().create(stack + added.stack);
+    }
+
     int onHit(int baseDamage) {
         return 0;
     }

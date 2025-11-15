@@ -7,16 +7,11 @@ public class ConditionSet {
     private final Map<ConditionType, Condition> conditions = new EnumMap<>(ConditionType.class);
 
     public void add(Condition condition) {
-        ConditionType type = condition.type();
-        Condition base = conditions.get(type);
-
-        if (base == null) {
-            conditions.put(type, condition);
-            return;
-        }
-
-        Condition merge = base.marge(condition);
-        conditions.put(type, merge);
+        conditions.merge(
+                condition.type(),
+                condition,
+                Condition::marge
+        );
     }
 
     public int applyOnHit(int baseDamage) {

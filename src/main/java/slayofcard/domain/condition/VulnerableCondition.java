@@ -11,6 +11,11 @@ public class VulnerableCondition extends Condition {
     }
 
     @Override
+    public boolean isOnHit() {
+        return true;
+    }
+
+    @Override
     public ConditionType type() {
         return ConditionType.VULNERABLE;
     }

@@ -11,6 +11,11 @@ public class PoisonCondition extends Condition {
     }
 
     @Override
+    public boolean isOnStartOfTurn() {
+        return true;
+    }
+
+    @Override
     public ConditionType type() {
         return ConditionType.POISON;
     }

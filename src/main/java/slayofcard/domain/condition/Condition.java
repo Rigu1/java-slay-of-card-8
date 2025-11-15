@@ -14,8 +14,6 @@ public abstract class Condition {
         }
     }
 
-    abstract ConditionType type();
-
     public Condition marge(Condition added) {
         return type().create(stack + added.stack);
     }
@@ -27,4 +25,14 @@ public abstract class Condition {
     int onStartOfTurn() {
         return 0;
     }
+
+    boolean isOnHit() {
+        return false;
+    }
+
+    boolean isOnStartOfTurn() {
+        return false;
+    }
+
+    abstract ConditionType type();
 }

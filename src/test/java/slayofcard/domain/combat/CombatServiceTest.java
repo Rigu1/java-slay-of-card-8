@@ -2,8 +2,11 @@ package slayofcard.domain.combat;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import slayofcard.domain.Enemy;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -47,17 +50,20 @@ class CombatServiceTest {
     }
 
     @DisplayName("지정된 대상에게 취약 상태를 부여한다.")
-    @Test
-    void 지정된_대상에게_취약_상태를_부여한다() {
-        Enemy normal = Enemy.from(3);
-        Enemy vulnerable = Enemy.from(3);
+    @ParameterizedTest
+    @CsvSource({
+            "false, false",
+            "true,  true"
+    })
+    void 지정된_대상에게_취약_상태를_부여한다(boolean vulnerableApplied, boolean expectedDead) {
+        Enemy target = Enemy.from(3);
 
-        combatService.attack(normal, 2);
+        if (vulnerableApplied) {
+            combatService.applyVulnerable(target, 1);
+        }
 
-        combatService.applyVulnerable(vulnerable, 1);
-        combatService.attack(vulnerable, 2);
+        combatService.attack(target, 2);
 
-        assertFalse(normal.isDead());
-        assertTrue(vulnerable.isDead());
+        assertEquals(expectedDead, target.isDead());
     }
 }

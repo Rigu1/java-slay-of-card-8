@@ -1,4 +1,6 @@
-package slayofcard.domain;
+package slayofcard.domain.combatant;
+
+import slayofcard.domain.Damage;
 
 public class HealthPoints {
     private final int initialHealthPoints;

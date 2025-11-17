@@ -1,30 +1,30 @@
 package slayofcard.domain.combat;
 
 import slayofcard.domain.Damage;
-import slayofcard.domain.Enemy;
+import slayofcard.domain.combatant.Combatant;
 import slayofcard.domain.condition.ConditionType;
 
 public class CombatService {
-    public void attack(Enemy target, int amount) {
+    public void attack(Combatant target, int amount) {
         int modified = target.applyConditionsOnHit(amount);
 
         Damage damage = new Damage(modified);
         target.receiveDamage(damage);
     }
 
-    public void reinforced(Enemy target, int amount) {
+    public void reinforced(Combatant target, int amount) {
         target.reinforced(amount);
     }
 
-    public void applyPoison(Enemy target, int stacks) {
+    public void applyPoison(Combatant target, int stacks) {
         target.addCondition(ConditionType.POISON.create(stacks));
     }
 
-    public void applyVulnerable(Enemy target, int stacks) {
+    public void applyVulnerable(Combatant target, int stacks) {
         target.addCondition(ConditionType.VULNERABLE.create(stacks));
     }
 
-    public void applyStartOfTurnEffects(Enemy target) {
+    public void applyStartOfTurnEffects(Combatant target) {
         int dotDamage = target.applyConditionsOnStartOfTurn();
 
         if (dotDamage <= 0) {

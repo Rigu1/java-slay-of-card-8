@@ -1,21 +1,22 @@
-package slayofcard.domain;
+package slayofcard.domain.combatant;
 
+import slayofcard.domain.Damage;
 import slayofcard.domain.condition.Condition;
 import slayofcard.domain.condition.ConditionSet;
 
-public class Enemy {
+public class Combatant {
+    private final ConditionSet conditions;
     private HealthPoints healthPoints;
     private Shield shield;
-    private ConditionSet conditions;
 
-    private Enemy(HealthPoints healthPoints, Shield shield, ConditionSet conditionSet) {
+    private Combatant(HealthPoints healthPoints, Shield shield, ConditionSet conditionSet) {
         this.healthPoints = healthPoints;
         this.shield = shield;
         this.conditions = conditionSet;
     }
 
-    public static Enemy from(int initialHealthPoints) {
-        return new Enemy(
+    public static Combatant from(int initialHealthPoints) {
+        return new Combatant(
                 new HealthPoints(initialHealthPoints),
                 new Shield(0),
                 new ConditionSet()

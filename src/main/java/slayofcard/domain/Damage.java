@@ -1,5 +1,7 @@
 package slayofcard.domain;
 
+import slayofcard.domain.combatant.Shield;
+
 public class Damage {
     private final int amount;
 

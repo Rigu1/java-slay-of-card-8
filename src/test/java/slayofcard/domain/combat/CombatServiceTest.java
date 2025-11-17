@@ -4,7 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import slayofcard.domain.Enemy;
+import slayofcard.domain.combatant.Combatant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -17,7 +17,7 @@ class CombatServiceTest {
     @DisplayName("지정된 대상에게 피해량만큼 피해를 준다.")
     @Test
     void 대상에게_피해량만큼_피해를_준다() {
-        Enemy target = Enemy.from(3);
+        Combatant target = Combatant.from(3);
 
         combatService.attack(target, 3);
 
@@ -27,7 +27,7 @@ class CombatServiceTest {
     @DisplayName("지정된 대상의 살드를 증가시킨다.")
     @Test
     void 대상의_실드를_증가시킨다() {
-        Enemy target = Enemy.from(1);
+        Combatant target = Combatant.from(1);
 
         combatService.reinforced(target, 3);
         combatService.attack(target, 3);
@@ -38,7 +38,7 @@ class CombatServiceTest {
     @DisplayName("지정된 대상에게 중독 상태를 부여한다.")
     @Test
     void 지정된_대상에게_중독_상태를_부여한다() {
-        Enemy target = Enemy.from(3);
+        Combatant target = Combatant.from(3);
 
         combatService.applyPoison(target, 2);
 
@@ -56,7 +56,7 @@ class CombatServiceTest {
             "true,  true"
     })
     void 지정된_대상에게_취약_상태를_부여한다(boolean vulnerableApplied, boolean expectedDead) {
-        Enemy target = Enemy.from(3);
+        Combatant target = Combatant.from(3);
 
         if (vulnerableApplied) {
             combatService.applyVulnerable(target, 1);

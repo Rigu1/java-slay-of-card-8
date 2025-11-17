@@ -1,4 +1,4 @@
-package slayofcard.domain;
+package slayofcard.domain.combatant;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertFalse;

@@ -18,7 +18,7 @@ public class ConditionSetTest {
         conditions.add(ConditionType.POISON.create(2));
         conditions.add(ConditionType.POISON.create(3));
 
-        assertEquals(5, conditions.damageAtStartOfTurn());
+        assertEquals(5, conditions.calculateTurnStartDamage());
     }
 
     @DisplayName("상태이상이 적용되면 스택이 감소한다.")
@@ -28,8 +28,8 @@ public class ConditionSetTest {
 
         conditions.add(ConditionType.POISON.create(2));
 
-        int first = conditions.damageAtStartOfTurn();
-        int second = conditions.damageAtStartOfTurn();
+        int first = conditions.calculateTurnStartDamage();
+        int second = conditions.calculateTurnStartDamage();
 
         assertEquals(2, first);
         assertEquals(1, second);
@@ -41,8 +41,8 @@ public class ConditionSetTest {
         ConditionSet conditions = new ConditionSet();
         conditions.add(ConditionType.VULNERABLE.create(1));
 
-        int first = conditions.damageOnHit(10);
-        int second = conditions.damageOnHit(10);
+        int first = conditions.calculateIncomingDamage(10);
+        int second = conditions.calculateIncomingDamage(10);
 
         assertEquals(15, first);
         assertEquals(10, second);
@@ -54,8 +54,8 @@ public class ConditionSetTest {
         ConditionSet conditions = new ConditionSet();
         conditions.add(ConditionType.POISON.create(3));
 
-        int first = conditions.damageOnHit(10);
-        int second = conditions.damageOnHit(10);
+        int first = conditions.calculateIncomingDamage(10);
+        int second = conditions.calculateIncomingDamage(10);
 
         assertEquals(10, first);
         assertEquals(10, second);
@@ -67,9 +67,9 @@ public class ConditionSetTest {
         ConditionSet conditions = new ConditionSet();
         conditions.add(ConditionType.POISON.create(2));
 
-        int first = conditions.damageAtStartOfTurn();
-        int second = conditions.damageAtStartOfTurn();
-        int third = conditions.damageAtStartOfTurn();
+        int first = conditions.calculateTurnStartDamage();
+        int second = conditions.calculateTurnStartDamage();
+        int third = conditions.calculateTurnStartDamage();
 
         assertEquals(2, first);
         assertEquals(1, second);
@@ -82,8 +82,8 @@ public class ConditionSetTest {
         ConditionSet conditions = new ConditionSet();
         conditions.add(ConditionType.VULNERABLE.create(1));
 
-        int first = conditions.damageAtStartOfTurn();
-        int second = conditions.damageAtStartOfTurn();
+        int first = conditions.calculateTurnStartDamage();
+        int second = conditions.calculateTurnStartDamage();
 
         assertThat(first).isZero();
         assertThat(second).isZero();

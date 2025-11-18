@@ -1,6 +1,5 @@
 package slayofcard.domain.combatant;
 
-import slayofcard.domain.Damage;
 import slayofcard.domain.condition.Condition;
 import slayofcard.domain.condition.ConditionSet;
 
@@ -21,19 +20,17 @@ public class Combatant {
         conditions.add(condition);
     }
 
-    public int onStartOfTurnDamage() {
-        return conditions.damageAtStartOfTurn();
-    }
-
-    public int modifyBaseDamage(int baseDamage) {
-        return conditions.damageOnHit(baseDamage);
+    public int calculateTurnStartDamage() {
+        return conditions.calculateTurnStartDamage();
     }
 
     public void reinforced(int amount) {
         survivability.reinforce(amount);
     }
 
-    public void receiveDamage(Damage damage) {
+    public void receiveAttack(int amount) {
+        int finalAmount = conditions.calculateIncomingDamage(amount);
+        Damage damage = new Damage(finalAmount);
         survivability.receiveDamage(damage);
     }
 

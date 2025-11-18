@@ -8,8 +8,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import slayofcard.domain.Damage;
-import slayofcard.domain.condition.ConditionType;
 
 public class CombatantTest {
 
@@ -30,9 +28,8 @@ public class CombatantTest {
         int amountOfDamage = 5;
 
         Combatant combatant = Combatant.from(healthPoint);
-        Damage damage = new Damage(amountOfDamage);
 
-        combatant.receiveDamage(damage);
+        combatant.receiveAttack(amountOfDamage);
 
         assertTrue(combatant.isDead());
     }
@@ -51,10 +48,9 @@ public class CombatantTest {
         int amountOfDamage = 3;
 
         Combatant combatant = Combatant.from(healthPoint);
-        Damage damage = new Damage(amountOfDamage);
 
         combatant.reinforced(amountOfShield);
-        combatant.receiveDamage(damage);
+        combatant.receiveAttack(amountOfDamage);
 
         assertEquals(expected, combatant.isDead());
     }

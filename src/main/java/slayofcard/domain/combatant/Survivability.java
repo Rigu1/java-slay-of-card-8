@@ -1,7 +1,5 @@
 package slayofcard.domain.combatant;
 
-import slayofcard.domain.Damage;
-
 public class Survivability {
     private HealthPoints healthPoints;
     private Shield shield;

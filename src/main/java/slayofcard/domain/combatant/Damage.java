@@ -1,6 +1,4 @@
-package slayofcard.domain;
-
-import slayofcard.domain.combatant.Shield;
+package slayofcard.domain.combatant;
 
 public class Damage {
     private final int amount;

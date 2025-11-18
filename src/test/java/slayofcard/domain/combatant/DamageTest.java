@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 public class DamageTest {
+
     @DisplayName("피해가 음수라면 예외가 발생한다.")
     @Test
     void 피해가_음수라면_예외가_발생한다() {

@@ -14,7 +14,6 @@ import slayofcard.domain.effect.ReinforceEffect;
 import slayofcard.domain.effect.VulnerableEffect;
 
 class CombatProcessorTest {
-
     private CombatProcessor processor;
     private Combatant combatant;
 

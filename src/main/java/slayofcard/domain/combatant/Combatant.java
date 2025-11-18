@@ -6,21 +6,15 @@ import slayofcard.domain.condition.ConditionSet;
 
 public class Combatant {
     private final ConditionSet conditions;
-    private HealthPoints healthPoints;
-    private Shield shield;
+    private final Survivability survivability;
 
-    private Combatant(HealthPoints healthPoints, Shield shield, ConditionSet conditionSet) {
-        this.healthPoints = healthPoints;
-        this.shield = shield;
+    private Combatant(Survivability survivability, ConditionSet conditionSet) {
+        this.survivability = survivability;
         this.conditions = conditionSet;
     }
 
     public static Combatant from(int initialHealthPoints) {
-        return new Combatant(
-                new HealthPoints(initialHealthPoints),
-                new Shield(0),
-                new ConditionSet()
-        );
+        return new Combatant(Survivability.from(initialHealthPoints), new ConditionSet());
     }
 
     public void addCondition(Condition condition) {
@@ -36,15 +30,14 @@ public class Combatant {
     }
 
     public void reinforced(int amount) {
-        shield = shield.reinforced(amount);
+        survivability.reinforce(amount);
     }
 
     public void receiveDamage(Damage damage) {
-        healthPoints = healthPoints.receive(damage.reduceBy(shield));
-        shield = shield.reduce(damage.absorbedPartBy(shield));
+        survivability.receiveDamage(damage);
     }
 
     public boolean isDead() {
-        return healthPoints.isDead();
+        return survivability.isDead();
     }
 }

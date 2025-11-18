@@ -14,5 +14,9 @@ public abstract class Effect {
         }
     }
 
+    public int getAmount() {
+        return amount;
+    }
+
     public abstract EffectType type();
 }

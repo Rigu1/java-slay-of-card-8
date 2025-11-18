@@ -7,29 +7,24 @@ public class ConditionSet {
     private final Map<ConditionType, Condition> conditions = new EnumMap<>(ConditionType.class);
 
     public void add(Condition condition) {
-        conditions.merge(
-                condition.type(),
-                condition,
-                Condition::marge
-        );
+        conditions.merge(condition.type(), condition, Condition::marge);
     }
 
-    public int damageOnHit(int baseDamage) {
+    public int calculateIncomingDamage(int baseDamage) {
         return conditions.values().stream()
                 .reduce(baseDamage, this::applyHitEffect, (a, b) -> b);
     }
 
-    public int damageAtStartOfTurn() {
+    public int calculateTurnStartDamage() {
         return conditions.values().stream()
-                .mapToInt(this::damageAtStartOfTurnFor)
+                .mapToInt(this::processStartOfTurnFor)
                 .sum();
     }
 
-    private int damageAtStartOfTurnFor(Condition condition) {
+    private int processStartOfTurnFor(Condition condition) {
         if (condition.isOnStartOfTurn()) {
             consume(condition.type());
         }
-
         return condition.onStartOfTurn();
     }
 
@@ -37,7 +32,6 @@ public class ConditionSet {
         if (condition.isOnHit()) {
             consume(condition.type());
         }
-
         return condition.onHit(damage);
     }
 

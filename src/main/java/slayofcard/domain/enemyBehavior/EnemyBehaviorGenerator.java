@@ -3,12 +3,15 @@ package slayofcard.domain.enemyBehavior;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class EnemyBehaviorGenerator {
-    public EnemyBehaviorType generateIntent() {
-        int index = getRandom();
-        return EnemyBehaviorType.values()[index];
+    public EnemyBehavior generateIntent() {
+        EnemyBehaviorType randomType = pickRandomType();
+        int randomAmount = Randoms.pickNumberInRange(randomType.minAmount(), randomType.maxAmount());
+        return new EnemyBehavior(randomType, randomAmount);
     }
 
-    private int getRandom() {
-        return Randoms.pickNumberInRange(0, 3);
+    private EnemyBehaviorType pickRandomType() {
+        EnemyBehaviorType[] behaviorTypes = EnemyBehaviorType.values();
+        int index = Randoms.pickNumberInRange(0, behaviorTypes.length - 1);
+        return behaviorTypes[index];
     }
 }

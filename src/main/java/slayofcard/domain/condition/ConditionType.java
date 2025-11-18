@@ -1,14 +1,14 @@
 package slayofcard.domain.condition;
 
-import java.util.function.Function;
+import java.util.function.IntFunction;
 
 public enum ConditionType {
     POISON(PoisonCondition::new),
     VULNERABLE(VulnerableCondition::new);
 
-    private final Function<Integer, Condition> factory;
+    private final IntFunction<Condition> factory;
 
-    ConditionType(Function<Integer, Condition> factory) {
+    ConditionType(IntFunction<Condition> factory) {
         this.factory = factory;
     }
 

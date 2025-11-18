@@ -1,6 +1,6 @@
 package slayofcard.domain.effect;
 
-import java.util.function.Function;
+import java.util.function.IntFunction;
 
 public enum EffectType {
     ATTACK(AttackEffect::new),
@@ -8,9 +8,9 @@ public enum EffectType {
     POISON(PoisonEffect::new),
     VULNERABLE(VulnerableEffect::new);
 
-    private final Function<Integer, Effect> factory;
+    private final IntFunction<Effect> factory;
 
-    EffectType(Function<Integer, Effect> factory) {
+    EffectType(IntFunction<Effect> factory) {
         this.factory = factory;
     }
 

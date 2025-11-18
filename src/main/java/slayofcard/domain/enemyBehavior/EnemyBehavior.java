@@ -1,4 +1,4 @@
-package slayofcard.domain;
+package slayofcard.domain.enemyBehavior;
 
 public class EnemyBehavior {
     private final EnemyBehaviorType type;

@@ -1,4 +1,4 @@
-package slayofcard.domain;
+package slayofcard.domain.enemyBehavior;
 
 public enum EnemyBehaviorType {
     ATTACK(3),

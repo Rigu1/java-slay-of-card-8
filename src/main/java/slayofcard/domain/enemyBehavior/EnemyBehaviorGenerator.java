@@ -1,4 +1,4 @@
-package slayofcard.domain;
+package slayofcard.domain.enemyBehavior;
 
 import camp.nextstep.edu.missionutils.Randoms;
 

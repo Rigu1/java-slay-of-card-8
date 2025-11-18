@@ -21,12 +21,12 @@ public class Combatant {
         conditions.add(condition);
     }
 
-    public int applyConditionsOnStartOfTurn() {
-        return conditions.applyOnStartOfTurn();
+    public int onStartOfTurnDamage() {
+        return conditions.damageAtStartOfTurn();
     }
 
-    public int applyConditionsOnHit(int baseDamage) {
-        return conditions.applyOnHit(baseDamage);
+    public int modifyBaseDamage(int baseDamage) {
+        return conditions.damageOnHit(baseDamage);
     }
 
     public void reinforced(int amount) {

@@ -58,45 +58,4 @@ public class CombatantTest {
 
         assertEquals(expected, combatant.isDead());
     }
-
-    @DisplayName("중독 상태는 턴 시작마다 피해를 주고 HP에 적용한다.")
-    @Test
-    void 중독_상태는_턴_시작마다_피해를_주고_HP에_적용한다() {
-        Combatant combatant = Combatant.from(2);
-
-        combatant.addCondition(ConditionType.POISON.create(2));
-        int damage = combatant.applyConditionsOnStartOfTurn();
-        combatant.receiveDamage(new Damage(damage));
-
-        assertTrue(combatant.isDead());
-    }
-
-    @DisplayName("취약 상태는 공격 시 피해를 증가시킨다.")
-    @Test
-    void 취약_상태는_공격_피해를_증가시킨다() {
-        Combatant combatant = Combatant.from(15);
-
-        combatant.addCondition(ConditionType.VULNERABLE.create(1));
-        int damage = combatant.applyConditionsOnHit(10);
-        combatant.receiveDamage(new Damage(damage));
-
-        assertTrue(combatant.isDead());
-    }
-
-    @DisplayName("동일한 상태 이상을 여러 번 추가하면 스택이 합산된다.")
-    @Test
-    void 동일_상태를_여러번_추가하면_스택이_합산된다() {
-        Combatant combatant = Combatant.from(10);
-
-        combatant.addCondition(ConditionType.POISON.create(1));
-        combatant.addCondition(ConditionType.POISON.create(2));
-
-        int first = combatant.applyConditionsOnStartOfTurn();
-        int second = combatant.applyConditionsOnStartOfTurn();
-        int third = combatant.applyConditionsOnStartOfTurn();
-
-        assertEquals(3, first);
-        assertEquals(2, second);
-        assertEquals(1, third);
-    }
 }

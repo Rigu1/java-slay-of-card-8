@@ -14,31 +14,23 @@ public class ConditionSet {
         );
     }
 
-    public int applyOnHit(int baseDamage) {
-        return applyHitEffects(baseDamage);
+    public int damageOnHit(int baseDamage) {
+        return conditions.values().stream()
+                .reduce(baseDamage, this::applyHitEffect, (a, b) -> b);
     }
 
-    private int applyStartOfTurnEffects() {
+    public int damageAtStartOfTurn() {
         return conditions.values().stream()
-                .mapToInt(this::applyStartOfTurnEffect)
+                .mapToInt(this::damageAtStartOfTurnFor)
                 .sum();
     }
 
-    private int applyStartOfTurnEffect(Condition condition) {
+    private int damageAtStartOfTurnFor(Condition condition) {
         if (condition.isOnStartOfTurn()) {
             consume(condition.type());
         }
 
         return condition.onStartOfTurn();
-    }
-
-    public int applyOnStartOfTurn() {
-        return applyStartOfTurnEffects();
-    }
-
-    private int applyHitEffects(int damage) {
-        return conditions.values().stream()
-                .reduce(damage, this::applyHitEffect, (a, b) -> b);
     }
 
     private int applyHitEffect(int damage, Condition condition) {

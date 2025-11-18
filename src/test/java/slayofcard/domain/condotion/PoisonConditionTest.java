@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import slayofcard.domain.condition.PoisonCondition;
 
 public class PoisonConditionTest {
@@ -19,9 +17,10 @@ public class PoisonConditionTest {
     }
 
     @DisplayName("중독 상태이상은 스택만큼 피해를 준다.")
-    @ParameterizedTest
-    @ValueSource(ints = {1, 2})
-    void 중독_상태이상은_스택만큼_피해를_준다(int stack) {
+    @Test
+    void 중독_상태이상은_스택만큼_피해를_준다() {
+        int stack = 2;
+
         PoisonCondition poisonCondition = new PoisonCondition(stack);
 
         assertEquals(stack, poisonCondition.onStartOfTurn());

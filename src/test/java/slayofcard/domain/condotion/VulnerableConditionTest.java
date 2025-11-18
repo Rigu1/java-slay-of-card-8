@@ -19,7 +19,7 @@ public class VulnerableConditionTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("취약 상태이상은 피격 시 스택을 소모하여 절반(소수점 내림)의 데미지를 추가로 준다.")
+    @DisplayName("취약 상태이상은 피격 시 1.5배(소수점 내림)의 데미지를 준다.")
     @ParameterizedTest
     @ValueSource(ints = {1, 2})
     void 취약_상태이상은_피격_시_스택을_소모하여_절반의_데미지를_추가로_준다(int stack) {

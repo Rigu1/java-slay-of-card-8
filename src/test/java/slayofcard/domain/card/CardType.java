@@ -1,58 +1,35 @@
 package slayofcard.domain.card;
 
 import java.util.List;
+import slayofcard.domain.effect.Effect;
+import slayofcard.domain.effect.EffectType;
 
 public enum CardType {
-    STRIKE(
-            "Strike",
-            1,
-            5
+    STRIKE("Strike", 1, List.of(
+            EffectType.ATTACK.create(3))
     ),
-
-    DEFEND(
-            "Defend",
-            1,
-            List.of(
-                    CardEffectSpec.block(2)
-            )
+    DEFEND("Defend", 1, List.of(
+            EffectType.REINFORCE.create(2))
     ),
-
-    BASH(
-            "Bash",
-            2,
-            List.of(
-                    CardEffectSpec.attack(5),
-                    CardEffectSpec.vulnerable(1)
-            )
+    BASH("Bash", 2, List.of(
+            EffectType.ATTACK.create(5),
+            EffectType.VULNERABLE.create(1))
     ),
-
-    POISON_DAGGER(
-            "Poison Dagger",
-            1,
-            List.of(
-                    CardEffectSpec.poison(2)
-            )
+    POISON_DAGGER("Poison Dagger", 1, List.of(
+            EffectType.POISON.create(2))
     );
 
-    private final String displayName;
+    private final String name;
     private final int cost;
-    private final List<CardEffectSpec> effects;
+    private final List<Effect> effects;
 
-    CardType(String displayName, int cost, List<CardEffectSpec> effects) {
-        this.displayName = displayName;
+    CardType(String name, int cost, List<Effect> effects) {
+        this.name = name;
         this.cost = cost;
-        this.effects = List.copyOf(effects);
+        this.effects = effects;
     }
 
-    public String displayName() {
-        return displayName;
-    }
-
-    public int cost() {
-        return cost;
-    }
-
-    public List<CardEffectSpec> effects() {
-        return effects;
+    public Card createCard() {
+        return new Card(this.name, this.cost, this.effects);
     }
 }

@@ -1,6 +1,7 @@
 package slayofcard.domain.card;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -9,7 +10,6 @@ import slayofcard.domain.effect.Effect;
 import slayofcard.domain.effect.EffectType;
 
 public class CardTest {
-
     private final List<Effect> testEffects = List.of(
             EffectType.ATTACK.create(3),
             EffectType.VULNERABLE.create(1)
@@ -23,9 +23,7 @@ public class CardTest {
 
         Card card = new Card(cardName, cardCost, testEffects);
 
-        assertThat(card.getEffects()).isEqualTo(testEffects);
+        assertEquals(testEffects, card.getEffects());
         assertThat(card.getEffects()).hasSize(2);
     }
-
-
 }

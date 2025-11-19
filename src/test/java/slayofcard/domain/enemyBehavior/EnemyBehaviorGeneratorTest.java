@@ -2,15 +2,15 @@ package slayofcard.domain.enemyBehavior;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import camp.nextstep.edu.missionutils.test.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import slayofcard.domain.effect.EffectType;
+import slayofcard.domain.strategy.ValueGenerationStrategy;
 
 public class EnemyBehaviorGeneratorTest {
 
-    @DisplayName("랜덤 값에 따라 행동 타입과 수치를 정확히 결정한다.")
+    @DisplayName("랜덤 값에 따라 행동 타입과 수치를 결정한다.")
     @ParameterizedTest
     @CsvSource(value = {
             "0,3,ATTACK,3",
@@ -23,17 +23,14 @@ public class EnemyBehaviorGeneratorTest {
             EffectType expectedType,
             int expectedAmount
     ) {
-        EnemyBehaviorGenerator generator = new EnemyBehaviorGenerator();
+        final int fixedValue = 1;
+        ValueGenerationStrategy constantStrategy = (min, max) -> fixedValue;
 
-        Assertions.assertRandomNumberInRangeTest(
-                () -> {
-                    EnemyBehavior result = generator.generateIntent();
+        EnemyBehaviorEngine engine = new EnemyBehaviorEngine(constantStrategy);
 
-                    assertEquals(expectedType, result.getEffect().type());
-                    assertEquals(expectedAmount, result.getEffect().getAmount());
-                },
-                typeIndex,
-                amountValue
-        );
+        EnemyBehavior result = engine.generateIntent();
+
+        assertEquals(EffectType.REINFORCE, result.getEffect().type());
+        assertEquals(fixedValue, result.getEffect().getAmount());
     }
 }

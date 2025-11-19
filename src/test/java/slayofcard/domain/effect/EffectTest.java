@@ -12,7 +12,7 @@ public class EffectTest {
     @ParameterizedTest
     @ValueSource(ints = {0, -1})
     void amount가_0_이하라면_예외가_발생한다(int amount) {
-        assertThatThrownBy(() -> new AttackEffect(amount))
+        assertThatThrownBy(() -> EffectType.ATTACK.create(amount))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

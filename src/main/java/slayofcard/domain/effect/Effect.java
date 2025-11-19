@@ -1,16 +1,18 @@
 package slayofcard.domain.effect;
 
-public abstract class Effect {
-    protected final int amount;
+public final class Effect {
+    private final EffectType type;
+    private final int amount;
 
-    protected Effect(int amount) {
+    public Effect(EffectType type, int amount) {
         validate(amount);
+        this.type = type;
         this.amount = amount;
     }
 
     private void validate(int amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("효과 수치는 0보다 커야 합니다.");
         }
     }
 
@@ -18,5 +20,7 @@ public abstract class Effect {
         return amount;
     }
 
-    public abstract EffectType type();
+    public EffectType type() {
+        return type;
+    }
 }

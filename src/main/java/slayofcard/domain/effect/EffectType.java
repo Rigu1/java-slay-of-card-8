@@ -1,20 +1,14 @@
 package slayofcard.domain.effect;
 
-import java.util.function.IntFunction;
+// IntFunction import는 더 이상 필요 없어요!
 
 public enum EffectType {
-    ATTACK(AttackEffect::new),
-    REINFORCE(ReinforceEffect::new),
-    POISON(PoisonEffect::new),
-    VULNERABLE(VulnerableEffect::new);
-
-    private final IntFunction<Effect> factory;
-
-    EffectType(IntFunction<Effect> factory) {
-        this.factory = factory;
-    }
+    ATTACK,
+    REINFORCE,
+    POISON,
+    VULNERABLE;
 
     public Effect create(int amount) {
-        return factory.apply(amount);
+        return new Effect(this, amount);
     }
 }

@@ -18,8 +18,8 @@ public enum EnemyBehaviorType {
         this.maxAmount = maxAmount;
     }
 
-    public EffectType effectType() {
-        return effectType;
+    public EnemyBehavior create(int amount) {
+        return new EnemyBehavior(effectType.create(amount));
     }
 
     public int minAmount() {

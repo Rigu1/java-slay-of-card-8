@@ -1,19 +1,15 @@
 package slayofcard.domain.enemyBehavior;
 
-public class EnemyBehavior {
-    private final EnemyBehaviorType type;
-    private final int amount;
+import slayofcard.domain.effect.Effect;
 
-    public EnemyBehavior(EnemyBehaviorType type, int amount) {
-        this.type = type;
-        this.amount = amount;
+public final class EnemyBehavior {
+    private final Effect effect;
+
+    public EnemyBehavior(Effect effect) {
+        this.effect = effect;
     }
 
-    public EnemyBehaviorType type() {
-        return type;
-    }
-
-    public int amount() {
-        return amount;
+    public Effect getEffect() {
+        return effect;
     }
 }

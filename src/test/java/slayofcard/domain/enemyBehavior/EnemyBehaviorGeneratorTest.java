@@ -6,6 +6,7 @@ import camp.nextstep.edu.missionutils.test.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import slayofcard.domain.effect.EffectType;
 
 public class EnemyBehaviorGeneratorTest {
 
@@ -19,7 +20,7 @@ public class EnemyBehaviorGeneratorTest {
     void 랜덤_값에_따라_행동_타입과_수치를_결정한다(
             int typeIndex,
             int amountValue,
-            EnemyBehaviorType expectedType,
+            EffectType expectedType,
             int expectedAmount
     ) {
         EnemyBehaviorGenerator generator = new EnemyBehaviorGenerator();
@@ -28,9 +29,8 @@ public class EnemyBehaviorGeneratorTest {
                 () -> {
                     EnemyBehavior result = generator.generateIntent();
 
-                    assertEquals(expectedType, result.type());
-
-                    assertEquals(expectedAmount, result.amount());
+                    assertEquals(expectedType, result.getEffect().type());
+                    assertEquals(expectedAmount, result.getEffect().getAmount());
                 },
                 typeIndex,
                 amountValue

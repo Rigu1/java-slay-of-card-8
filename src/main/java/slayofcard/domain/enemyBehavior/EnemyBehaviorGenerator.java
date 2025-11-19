@@ -6,7 +6,7 @@ public class EnemyBehaviorGenerator {
     public EnemyBehavior generateIntent() {
         EnemyBehaviorType randomType = pickRandomType();
         int randomAmount = Randoms.pickNumberInRange(randomType.minAmount(), randomType.maxAmount());
-        return new EnemyBehavior(randomType, randomAmount);
+        return randomType.create(randomAmount);
     }
 
     private EnemyBehaviorType pickRandomType() {

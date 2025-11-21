@@ -8,7 +8,7 @@ public class Hand {
     private static final int MAX_HAND_SIZE = 5;
     private final List<Card> cards = new ArrayList<>();
 
-    public void addCard(Card card, Grave grave) {
+    public void addCard(Card card) {
         cards.add(card);
     }
 

@@ -22,4 +22,8 @@ public class Deck {
     public void addCards(List<Card> newCards) {
         this.cards.addAll(newCards);
     }
+
+    public boolean isEmpty() {
+        return cards.isEmpty();
+    }
 }

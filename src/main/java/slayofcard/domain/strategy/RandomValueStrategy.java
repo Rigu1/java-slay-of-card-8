@@ -6,5 +6,6 @@ public class RandomValueStrategy implements ValueGenerationStrategy {
 
     @Override
     public int generate(int min, int max) {
-        return Randoms.pickNumberInRange(min, max);    }
+        return Randoms.pickNumberInRange(min, max);
+    }
 }

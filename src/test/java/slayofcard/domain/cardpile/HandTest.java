@@ -14,13 +14,13 @@ import slayofcard.domain.card.Card;
 public class HandTest {
     Hand hand;
 
-    private Card newCard(String name) {
-        return new Card(name, 1, List.of());
-    }
-
     @BeforeEach
     public void setUp() {
         hand = new Hand();
+    }
+
+    private Card newCard(String name) {
+        return new Card(name, 1, List.of());
     }
 
     @DisplayName("손패 범위를 벗어난 인덱스로 카드를 사용하면 예외가 발생한다.")

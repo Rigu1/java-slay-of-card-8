@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import slayofcard.domain.card.Card;
 
 public class DeckTest {
+
     private Card newCard(String name) {
         return new Card(name, 1, List.of());
     }

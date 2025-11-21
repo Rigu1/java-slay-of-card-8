@@ -17,7 +17,7 @@ public class Hand {
         return cards.remove(index);
     }
 
-    private boolean isFull() {
+    public boolean isFull() {
         return cards.size() == MAX_HAND_SIZE;
     }
 

@@ -12,15 +12,15 @@ public class Deck {
     }
 
     public Card drawCard() {
-        return this.cards.removeLast();
+        return cards.removeLast();
     }
 
     public void addCard(Card newCard) {
-        this.cards.add(newCard);
+        cards.add(newCard);
     }
 
     public void addCards(List<Card> newCards) {
-        this.cards.addAll(newCards);
+        cards.addAll(newCards);
     }
 
     public boolean isEmpty() {

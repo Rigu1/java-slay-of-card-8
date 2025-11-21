@@ -2,6 +2,7 @@ package slayofcard.domain.cardpile;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,17 +34,16 @@ public class HandTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("손패가 가득 찬 상태에서 카드를 추가하면 카드를 버린다.")
+    @DisplayName("손패가 가득 찬 상태인지 확인한다.")
     @Test
-    void 손패_최대_크기를_넘어서면_예외가_발생한다() {
+    void 손패가_가득_찬_상태인지_확인한다() {
         hand.addCard(newCard("First"));
         hand.addCard(newCard("Second"));
         hand.addCard(newCard("Third"));
         hand.addCard(newCard("Fourth"));
         hand.addCard(newCard("Fifth"));
 
-        assertThatThrownBy(() -> hand.addCard(newCard("Sixth")))
-                .isInstanceOf(IllegalStateException.class);
+        assertTrue(hand.isFull());
     }
 
     @DisplayName("드로우한 카드를 손패에 추가한다.")

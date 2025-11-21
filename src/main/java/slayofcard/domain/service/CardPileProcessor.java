@@ -5,8 +5,15 @@ import slayofcard.domain.card.Card;
 import slayofcard.domain.cardpile.Deck;
 import slayofcard.domain.cardpile.Grave;
 import slayofcard.domain.cardpile.Hand;
+import slayofcard.domain.strategy.CardShuffleStrategy;
 
 public class CardPileProcessor {
+    CardShuffleStrategy cardShuffleStrategy;
+
+    public CardPileProcessor(CardShuffleStrategy cardShuffleStrategy) {
+        this.cardShuffleStrategy = cardShuffleStrategy;
+    }
+
     public void drawIntoHand(Deck deck, Hand hand, Grave grave) {
         if (deck.isEmpty()) {
             refillDeckFromGrave(deck, grave);
@@ -29,6 +36,7 @@ public class CardPileProcessor {
 
     public void refillDeckFromGrave(Deck deck, Grave grave) {
         List<Card> flushed = grave.flush();
-        deck.addCards(flushed);
+        List<Card> shuffled = cardShuffleStrategy.shuffle(flushed);
+        deck.addCards(shuffled);
     }
 }

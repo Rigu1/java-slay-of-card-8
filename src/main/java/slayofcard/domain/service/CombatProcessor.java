@@ -9,9 +9,9 @@ import slayofcard.domain.service.handler.*;
 
 public class CombatProcessor {
 
-    private static final Map<EffectType, EffectHandler> HANDLERS = initializeHandlers();
+    private final Map<EffectType, EffectHandler> HANDLERS = initializeHandlers();
 
-    private static Map<EffectType, EffectHandler> initializeHandlers() {
+    private Map<EffectType, EffectHandler> initializeHandlers() {
         Map<EffectType, EffectHandler> handlers = new EnumMap<>(EffectType.class);
 
         handlers.put(EffectType.ATTACK, new AttackHandler());
@@ -26,13 +26,5 @@ public class CombatProcessor {
         EffectHandler handler = HANDLERS.get(effect.type());
 
         handler.handle(target, effect);
-    }
-
-    public void processTurnStart(Combatant combatant) {
-        int damage = combatant.calculateTurnStartDamage();
-
-        if (damage > 0) {
-            combatant.receiveAttack(damage);
-        }
     }
 }

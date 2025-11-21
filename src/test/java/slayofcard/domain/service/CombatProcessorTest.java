@@ -43,13 +43,13 @@ class CombatProcessorTest {
         assertTrue(combatant.isDead());
     }
 
-    @DisplayName("중독 효과를 적용하고 턴을 시작하면 중독 피해를 입는다.")
+    @DisplayName("중독 효과를 적용한다.")
     @Test
-    void 중독_효과를_적용하고_턴을_시작하면_중독_피해를_입는다() {
+    void 중독_효과를_적용한다() {
         Effect poisonEffect = EffectType.POISON.create(100);
-
         processor.applyEffect(combatant, poisonEffect);
-        processor.processTurnStart(combatant);
+
+        combatant.receiveAttack(combatant.calculateTurnStartDamage());
 
         assertTrue(combatant.isDead());
     }

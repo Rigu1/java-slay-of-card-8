@@ -33,7 +33,7 @@ public class HandTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("손패가 가득 찬 상태에서 카드를 추가하면 예외가 발생한다.")
+    @DisplayName("손패가 가득 찬 상태에서 카드를 추가하면 카드를 버린다.")
     @Test
     void 손패_최대_크기를_넘어서면_예외가_발생한다() {
         hand.addCard(newCard("First"));

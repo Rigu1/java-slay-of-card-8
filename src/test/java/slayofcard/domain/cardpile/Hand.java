@@ -8,9 +8,8 @@ public class Hand {
     private static final int MAX_HAND_SIZE = 5;
     private final List<Card> cards = new ArrayList<>();
 
-    public void addCard(Card card) {
-        validateSize();
-        this.cards.add(card);
+    public void addCard(Card card, Grave grave) {
+        cards.add(card);
     }
 
     public Card useCard(int index) {
@@ -18,10 +17,8 @@ public class Hand {
         return cards.remove(index);
     }
 
-    private void validateSize() {
-        if ((cards.size() >= MAX_HAND_SIZE)) {
-            throw new IllegalStateException();
-        }
+    private boolean isFull() {
+        return cards.size() == MAX_HAND_SIZE;
     }
 
     private void validateIndex(int index) {

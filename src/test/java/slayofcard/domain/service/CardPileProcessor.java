@@ -1,0 +1,34 @@
+package slayofcard.domain.service;
+
+import java.util.List;
+import slayofcard.domain.card.Card;
+import slayofcard.domain.cardpile.Deck;
+import slayofcard.domain.cardpile.Grave;
+import slayofcard.domain.cardpile.Hand;
+
+public class CardPileProcessor {
+    public void drawIntoHand(Deck deck, Hand hand, Grave grave) {
+        if (deck.isEmpty()) {
+            refillDeckFromGrave(deck, grave);
+        }
+
+        Card drawn = deck.drawCard();
+
+        if (hand.isFull()) {
+            grave.add(drawn);
+            return;
+        }
+
+        hand.addCard(drawn);
+    }
+
+    public void useCard(int index, Hand hand, Grave grave) {
+        Card used = hand.useCard(index);
+        grave.add(used);
+    }
+
+    public void refillDeckFromGrave(Deck deck, Grave grave) {
+        List<Card> flushed = grave.flush();
+        deck.addCards(flushed);
+    }
+}

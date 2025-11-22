@@ -29,9 +29,10 @@ public class CardPileProcessor {
         hand.addCard(drawn);
     }
 
-    public void useCard(int index, Hand hand, Grave grave) {
+    public Card useCard(int index, Hand hand, Grave grave) {
         Card used = hand.useCard(index);
         grave.add(used);
+        return used;
     }
 
     public void refillDeckFromGrave(Deck deck, Grave grave) {

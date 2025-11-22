@@ -14,6 +14,10 @@ public class Card {
         this.effects = effects;
     }
 
+    public int cost() {
+        return cost;
+    }
+
     public List<Effect> getEffects() {
         return effects;
     }

@@ -1,4 +1,4 @@
-package slayofcard.domain.service;
+package slayofcard.domain.service.dto;
 
 import java.util.Map;
 import slayofcard.domain.combatant.Combatant;

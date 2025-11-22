@@ -2,6 +2,7 @@ package slayofcard.domain.service;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import slayofcard.domain.actionPoint.ActionPoint;
 import slayofcard.domain.card.Card;
 import slayofcard.domain.cardpile.Deck;
 import slayofcard.domain.cardpile.Grave;
@@ -9,6 +10,7 @@ import slayofcard.domain.cardpile.Hand;
 import slayofcard.domain.combatant.Combatant;
 import slayofcard.domain.effect.Effect;
 import slayofcard.domain.effect.EffectType;
+import slayofcard.domain.service.dto.PlayerTurnResult;
 
 public class PlayerTurnProcessor {
     private static final int DRAW_PER_TURN = 3;
@@ -43,13 +45,16 @@ public class PlayerTurnProcessor {
             Combatant enemy,
             Hand hand,
             Grave grave,
+            ActionPoint actionPoint,
             int handIndex
     ) {
-        Card used = cardPileProcessor.useCard(handIndex, hand, grave);
+        Card selected = hand.at(handIndex);
+
+        actionPoint.use(selected.cost());
 
         Map<Effect, Combatant> effectTargets = new LinkedHashMap<>();
 
-        for (Effect effect : used.getEffects()) {
+        for (Effect effect : selected.getEffects()) {
             Combatant target = pickTarget(effect, player, enemy);
             effectTargets.put(effect, target);
         }

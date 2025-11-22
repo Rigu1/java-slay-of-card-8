@@ -12,7 +12,6 @@ import slayofcard.domain.service.dto.PlayerTurnResult;
 import slayofcard.domain.turn.TurnType;
 
 public class BattleProcessor {
-
     private final PlayerTurnProcessor playerTurnProcessor;
     private final EnemyTurnProcessor enemyTurnProcessor;
     private final CombatProcessor combatProcessor;
@@ -69,6 +68,7 @@ public class BattleProcessor {
         combatProcessor.applyEffect(result.target(), result.effect());
 
         currentTurn = currentTurn.swapTurn();
+
         return result;
     }
 

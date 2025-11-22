@@ -8,7 +8,6 @@ import slayofcard.domain.enemyBehavior.EnemyBehaviorEngine;
 import slayofcard.domain.service.dto.EnemyTurnResult;
 
 public class EnemyTurnProcessor {
-
     private final EnemyBehaviorEngine behaviorEngine;
 
     public EnemyTurnProcessor(EnemyBehaviorEngine behaviorEngine) {

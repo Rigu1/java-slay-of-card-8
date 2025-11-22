@@ -8,7 +8,6 @@ import slayofcard.domain.effect.EffectType;
 import slayofcard.domain.service.handler.*;
 
 public class CombatProcessor {
-
     private final Map<EffectType, EffectHandler> HANDLERS = initializeHandlers();
 
     private Map<EffectType, EffectHandler> initializeHandlers() {

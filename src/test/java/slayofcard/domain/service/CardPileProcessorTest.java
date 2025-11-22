@@ -23,19 +23,6 @@ public class CardPileProcessorTest {
         processor = new CardPileProcessor(new ReverseShuffleStrategy());
     }
 
-    private Card newCard(String name) {
-        return new Card(name, 1, List.of());
-    }
-
-    private static class ReverseShuffleStrategy implements CardShuffleStrategy {
-        @Override
-        public List<Card> shuffle(List<Card> cards) {
-            List<Card> copy = new ArrayList<>(cards);
-            Collections.reverse(copy);
-            return copy;
-        }
-    }
-
     @DisplayName("덱에서 카드를 드로우해 손패에 추가한다.")
     @Test
     void 덱에서_카드를_드로우해_손패에_추가한다() {
@@ -124,5 +111,18 @@ public class CardPileProcessorTest {
         assertEquals(first, deck.drawCard());
         assertEquals(second, deck.drawCard());
         assertThat(grave.flush()).isEmpty();
+    }
+
+    private Card newCard(String name) {
+        return new Card(name, 1, List.of());
+    }
+
+    private static class ReverseShuffleStrategy implements CardShuffleStrategy {
+        @Override
+        public List<Card> shuffle(List<Card> cards) {
+            List<Card> copy = new ArrayList<>(cards);
+            Collections.reverse(copy);
+            return copy;
+        }
     }
 }

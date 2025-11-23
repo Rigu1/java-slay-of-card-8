@@ -1,4 +1,4 @@
-package slayofcard.domain.service.commandHandler;
+package slayofcard.domain.service.handler.commandHandler;
 
 import slayofcard.domain.cardpile.Deck;
 import slayofcard.domain.cardpile.Grave;

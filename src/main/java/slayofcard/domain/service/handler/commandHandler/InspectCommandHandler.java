@@ -1,5 +1,6 @@
-package slayofcard.domain.service.commandHandler;
+package slayofcard.domain.service.handler.commandHandler;
 
+import slayofcard.domain.card.Card;
 import slayofcard.domain.cardpile.Deck;
 import slayofcard.domain.cardpile.Grave;
 import slayofcard.domain.cardpile.Hand;
@@ -8,7 +9,7 @@ import slayofcard.domain.command.Command;
 import slayofcard.domain.service.BattleProcessor;
 import slayofcard.domain.service.dto.CommandResult;
 
-public class InfoCommandHandler implements CommandHandler {
+public class InspectCommandHandler implements CommandHandler {
 
     @Override
     public CommandResult handle(
@@ -20,6 +21,9 @@ public class InfoCommandHandler implements CommandHandler {
             Hand hand,
             Grave grave
     ) {
-        return CommandResult.message(deck.toString());
+        Integer index = command.optionalIntArg();
+
+        Card card = hand.at(index);
+        return CommandResult.message(card.toString());
     }
 }

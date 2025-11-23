@@ -1,4 +1,4 @@
-package slayofcard.domain.service.effectHandler;
+package slayofcard.domain.service.handler.effectHandler;
 
 import slayofcard.domain.combatant.Combatant;
 import slayofcard.domain.condition.ConditionType;

@@ -8,8 +8,8 @@ import slayofcard.domain.cardpile.Hand;
 import slayofcard.domain.combatant.Combatant;
 import slayofcard.domain.command.Command;
 import slayofcard.domain.command.CommandType;
-import slayofcard.domain.service.commandHandler.*;
 import slayofcard.domain.service.dto.CommandResult;
+import slayofcard.domain.service.handler.commandHandler.*;
 
 public class CommandProcessor {
     private final Map<CommandType, CommandHandler> HANDLERS = initializeHandlers();

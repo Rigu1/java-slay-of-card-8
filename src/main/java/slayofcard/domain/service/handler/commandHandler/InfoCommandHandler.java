@@ -1,4 +1,4 @@
-package slayofcard.domain.service.commandHandler;
+package slayofcard.domain.service.handler.commandHandler;
 
 import slayofcard.domain.cardpile.Deck;
 import slayofcard.domain.cardpile.Grave;
@@ -8,9 +8,10 @@ import slayofcard.domain.command.Command;
 import slayofcard.domain.service.BattleProcessor;
 import slayofcard.domain.service.dto.CommandResult;
 
-public interface CommandHandler {
+public class InfoCommandHandler implements CommandHandler {
 
-    CommandResult handle(
+    @Override
+    public CommandResult handle(
             Command command,
             BattleProcessor battle,
             Combatant player,
@@ -18,5 +19,7 @@ public interface CommandHandler {
             Deck deck,
             Hand hand,
             Grave grave
-    );
+    ) {
+        return CommandResult.message(deck.toString());
+    }
 }

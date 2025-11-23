@@ -1,15 +1,14 @@
-package slayofcard.domain.service.commandHandler;
+package slayofcard.domain.service.handler.commandHandler;
 
 import slayofcard.domain.cardpile.Deck;
 import slayofcard.domain.cardpile.Grave;
 import slayofcard.domain.cardpile.Hand;
 import slayofcard.domain.combatant.Combatant;
 import slayofcard.domain.command.Command;
-import slayofcard.domain.command.CommandType;
 import slayofcard.domain.service.BattleProcessor;
 import slayofcard.domain.service.dto.CommandResult;
 
-public class HelpCommandHandler implements CommandHandler {
+public class UseCommandHandler implements CommandHandler {
 
     @Override
     public CommandResult handle(
@@ -21,6 +20,10 @@ public class HelpCommandHandler implements CommandHandler {
             Hand hand,
             Grave grave
     ) {
-        return CommandResult.message(CommandType.helpMessage());
+        int index = command.requiredIntArg();
+
+        return CommandResult.action(
+                battle.usePlayerCard(player, enemy, hand, grave, index)
+        );
     }
 }

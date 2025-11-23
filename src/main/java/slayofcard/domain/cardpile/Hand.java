@@ -18,6 +18,7 @@ public class Hand {
     }
 
     public Card at(int index) {
+        validateIndex(index);
         return cards.get(index);
     }
 

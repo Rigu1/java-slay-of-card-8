@@ -17,4 +17,30 @@ public class Command {
     public String arg() {
         return arg;
     }
+
+    public boolean hasArg() {
+        return arg != null;
+    }
+
+    public int requiredIntArg() {
+        if (arg == null) {
+            throw new IllegalArgumentException();
+        }
+        return parseInt(arg);
+    }
+
+    public Integer optionalIntArg() {
+        if (arg == null) {
+            return null;
+        }
+        return parseInt(arg);
+    }
+
+    private int parseInt(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
+    }
 }

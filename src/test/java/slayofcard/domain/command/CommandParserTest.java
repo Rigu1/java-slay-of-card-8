@@ -42,4 +42,13 @@ class CommandParserTest {
         assertThatThrownBy(() -> parser.parse("unknown"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("토큰이 3개 이상이면 예외가 발생한다.")
+    @Test
+    void 토큰이_3개_이상이면_예외가_발생한다() {
+        CommandParser parser = new CommandParser();
+
+        assertThatThrownBy(() -> parser.parse("use 1 extra"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

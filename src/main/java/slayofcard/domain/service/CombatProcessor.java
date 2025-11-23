@@ -5,7 +5,7 @@ import java.util.Map;
 import slayofcard.domain.combatant.Combatant;
 import slayofcard.domain.effect.Effect;
 import slayofcard.domain.effect.EffectType;
-import slayofcard.domain.service.handler.*;
+import slayofcard.domain.service.effectHandler.*;
 
 public class CombatProcessor {
     private final Map<EffectType, EffectHandler> HANDLERS = initializeHandlers();

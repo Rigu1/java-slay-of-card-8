@@ -72,7 +72,7 @@ class BattleProcessorTest {
 
         Grave grave = new Grave();
 
-        PlayerTurnResult result = battle.playPlayerCard(
+        PlayerTurnResult result = battle.usePlayerCard(
                 player,
                 enemy,
                 hand,

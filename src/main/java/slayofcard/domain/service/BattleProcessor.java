@@ -42,7 +42,7 @@ public class BattleProcessor {
         currentTurn = currentTurn.swapTurn();
     }
 
-    public PlayerTurnResult playPlayerCard(
+    public PlayerTurnResult usePlayerCard(
             Combatant player,
             Combatant enemy,
             Hand hand,

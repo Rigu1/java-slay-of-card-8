@@ -23,4 +23,9 @@ public final class Effect {
     public EffectType type() {
         return type;
     }
+
+    @Override
+    public String toString() {
+        return type.name() + " " + amount;
+    }
 }

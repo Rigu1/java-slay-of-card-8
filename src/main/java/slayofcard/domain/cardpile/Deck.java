@@ -23,6 +23,22 @@ public class Deck {
         cards.addAll(newCards);
     }
 
+    @Override
+    public String toString() {
+        if (isEmpty()) {
+            return "(없음)";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < cards.size(); i++) {
+            sb.append(i + 1)
+                    .append(". ")
+                    .append(cards.get(i))
+                    .append("\n");
+        }
+        return sb.toString().trim();
+    }
+
     public boolean isEmpty() {
         return cards.isEmpty();
     }

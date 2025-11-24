@@ -26,4 +26,16 @@ public class Survivability {
     public boolean isDead() {
         return healthPoints.isDead();
     }
+
+    public int currentHp() {
+        return healthPoints.currentHp();
+    }
+
+    public int maxHp() {
+        return healthPoints.maxHp();
+    }
+
+    public int block() {
+        return shield.block();
+    }
 }

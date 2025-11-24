@@ -20,7 +20,7 @@ public class EndCommandHandler implements CommandHandler {
             Hand hand,
             Grave grave
     ) {
-        battle.endPlayerTurn();
+        battle.endPlayerTurn(hand, grave);
         return CommandResult.endTurn();
     }
 }

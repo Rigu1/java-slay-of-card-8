@@ -10,6 +10,7 @@ import slayofcard.domain.command.Command;
 import slayofcard.domain.command.CommandType;
 import slayofcard.domain.service.dto.CommandResult;
 import slayofcard.domain.service.handler.commandHandler.*;
+import slayofcard.domain.service.handler.commandHandler.UseCommandHandler;
 
 public class CommandProcessor {
     private final Map<CommandType, CommandHandler> HANDLERS = initializeHandlers();

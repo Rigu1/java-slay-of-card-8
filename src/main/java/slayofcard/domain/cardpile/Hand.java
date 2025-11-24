@@ -17,6 +17,12 @@ public class Hand {
         return cards.remove(index);
     }
 
+    public List<Card> flush() {
+        List<Card> flushed = new ArrayList<>(cards);
+        cards.clear();
+        return flushed;
+    }
+
     public Card at(int index) {
         validateIndex(index);
         return cards.get(index);
@@ -30,5 +36,25 @@ public class Hand {
         if (index < 0 || index >= this.cards.size()) {
             throw new IllegalArgumentException();
         }
+    }
+
+    @Override
+    public String toString() {
+        if (isEmpty()) {
+            return "(없음)";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < cards.size(); i++) {
+            sb.append(i + 1)
+                    .append(". ")
+                    .append(cards.get(i))
+                    .append("\n");
+        }
+        return sb.toString().trim();
+    }
+
+    private boolean isEmpty() {
+        return cards.isEmpty();
     }
 }

@@ -20,7 +20,7 @@ public class UseCommandHandler implements CommandHandler {
             Hand hand,
             Grave grave
     ) {
-        int index = command.requiredIntArg();
+        int index = command.requiredIntArg() - 1;
 
         return CommandResult.action(
                 battle.usePlayerCard(player, enemy, hand, grave, index)

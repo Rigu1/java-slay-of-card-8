@@ -18,4 +18,8 @@ public class ActionPoint {
         }
         current -= cost;
     }
+
+    public int current() {
+        return current;
+    }
 }

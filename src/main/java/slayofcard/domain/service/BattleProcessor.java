@@ -38,7 +38,8 @@ public class BattleProcessor {
         playerTurnProcessor.startTurn(player, deck, hand, grave);
     }
 
-    public void endPlayerTurn() {
+    public void endPlayerTurn(Hand hand, Grave grave) {
+        playerTurnProcessor.endTurn(hand, grave);
         currentTurn = currentTurn.swapTurn();
     }
 
@@ -79,5 +80,9 @@ public class BattleProcessor {
 
             combatProcessor.applyEffect(target, effect);
         }
+    }
+
+    public int remainingActionPoint() {
+        return actionPoint.current();
     }
 }

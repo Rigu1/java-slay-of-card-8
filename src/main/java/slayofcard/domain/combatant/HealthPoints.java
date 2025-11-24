@@ -35,4 +35,12 @@ public class HealthPoints {
         int remaining = Math.max(0, damage.dealTo(currentHealthPoints));
         return new HealthPoints(initialHealthPoints, remaining);
     }
+
+    public int currentHp() {
+        return currentHealthPoints;
+    }
+
+    public int maxHp() {
+        return initialHealthPoints;
+    }
 }

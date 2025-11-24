@@ -37,4 +37,32 @@ public class Combatant {
     public boolean isDead() {
         return survivability.isDead();
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(hp());
+        sb.append(blockText());
+        sb.append(conditionsText());
+        return sb.toString();
+    }
+
+    private String hp() {
+        return survivability.currentHp() + "/" + survivability.maxHp();
+    }
+
+    private String blockText() {
+        if (survivability.block() <= 0) {
+            return "";
+        }
+        return ", Block " + survivability.block();
+    }
+
+    private String conditionsText() {
+        String summary = conditions.toString();
+        if (summary == null || summary.isBlank()) {
+            return "";
+        }
+        return " (" + summary + ")";
+    }
 }

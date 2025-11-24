@@ -26,9 +26,12 @@ public class PlayerTurnProcessor {
         drawCards(deck, hand, grave);
     }
 
+    public void endTurn(Hand hand, Grave grave) {
+        cardPileProcessor.discardHand(hand, grave);
+    }
+
     private void applyTurnStartEffects(Combatant player) {
         int damage = player.calculateTurnStartDamage();
-
         if (damage > 0) {
             player.receiveAttack(damage);
         }
@@ -48,13 +51,12 @@ public class PlayerTurnProcessor {
             ActionPoint actionPoint,
             int handIndex
     ) {
-        Card selected = hand.at(handIndex);
+        Card used = cardPileProcessor.useCard(handIndex, hand, grave);
 
-        actionPoint.use(selected.cost());
+        actionPoint.use(used.cost());
 
         Map<Effect, Combatant> effectTargets = new LinkedHashMap<>();
-
-        for (Effect effect : selected.getEffects()) {
+        for (Effect effect : used.getEffects()) {
             Combatant target = pickTarget(effect, player, enemy);
             effectTargets.put(effect, target);
         }
@@ -66,7 +68,6 @@ public class PlayerTurnProcessor {
         if (effect.type() == EffectType.REINFORCE) {
             return player;
         }
-
         return enemy;
     }
 }

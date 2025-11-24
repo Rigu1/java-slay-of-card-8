@@ -2,6 +2,7 @@ package slayofcard.domain.condition;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.StringJoiner;
 
 public class ConditionSet {
     private final Map<ConditionType, Condition> conditions = new EnumMap<>(ConditionType.class);
@@ -44,5 +45,22 @@ public class ConditionSet {
         }
 
         conditions.put(type, type.create(nextStack));
+    }
+
+    @Override
+    public String toString() {
+        if (conditions.isEmpty()) {
+            return "";
+        }
+
+        StringJoiner joiner = new StringJoiner(", ");
+        for (Condition condition : conditions.values()) {
+            joiner.add(format(condition));
+        }
+        return joiner.toString();
+    }
+
+    private String format(Condition condition) {
+        return condition.type() + " " + condition.stack;
     }
 }

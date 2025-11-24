@@ -29,7 +29,7 @@ public enum CardType {
         this.effects = effects;
     }
 
-    public Card createCard() {
+    public Card create() {
         return new Card(this.name, this.cost, this.effects);
     }
 }

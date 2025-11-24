@@ -35,6 +35,13 @@ public class CardPileProcessor {
         return used;
     }
 
+    public void discardHand(Hand hand, Grave grave) {
+        List<Card> flushed = hand.flush();
+        for (Card card : flushed) {
+            grave.add(card);
+        }
+    }
+
     public void refillDeckFromGrave(Deck deck, Grave grave) {
         List<Card> flushed = grave.flush();
         List<Card> shuffled = cardShuffleStrategy.shuffle(flushed);

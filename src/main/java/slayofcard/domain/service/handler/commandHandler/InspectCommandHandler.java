@@ -21,9 +21,10 @@ public class InspectCommandHandler implements CommandHandler {
             Hand hand,
             Grave grave
     ) {
-        Integer index = command.optionalIntArg();
-
+        int index = Integer.parseInt(command.arg()) - 1;
         Card card = hand.at(index);
-        return CommandResult.message(card.toString());
+
+        return CommandResult.message(card.toInspect());
     }
 }
+

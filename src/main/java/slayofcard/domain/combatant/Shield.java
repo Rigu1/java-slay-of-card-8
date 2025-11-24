@@ -25,4 +25,8 @@ public class Shield {
     public int absorbable(int amountOfDamage) {
         return Math.min(amount, amountOfDamage);
     }
+
+    public int block() {
+        return amount;
+    }
 }
